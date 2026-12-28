@@ -1,0 +1,21 @@
+# Python and platform caches
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.pytest_cache/
+.coverage
+.env
+.env.*
+*.pem
+*.key
+# Runtime data must stay outside the source tree
+/catalog/
+/history/
+/backups/
+/tmp/
+/dist/
+projects.json
+plan.json
+events.jsonl
+个人项目总览.md
