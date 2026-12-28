@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目收尾与复盘"
+  short_description: "整理和复核项目，找回历史成果、接手开发、筛选可复用内容和项目经历"
+  default_prompt: "用 $project-wrap-up 帮我收尾当前项目，先只读检查并给出建议，等我选。"
