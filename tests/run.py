@@ -71,5 +71,12 @@ def run(root):
 if __name__ == "__main__":
     if not os.access("/usr/bin/git", os.X_OK):
         raise SystemExit("Local Git is required at /usr/bin/git.")
-    with tempfile.TemporaryDirectory(prefix="pwu-checks-") as sandbox:
+    # On macOS, TMPDIR typically resolves under /private/var. Exact-file
+    # checks intentionally reject "private" anywhere in a path. Give the
+    # fixtures an ordinary parent without bypassing any production guard.
+    parent = None
+    if sys.platform == "darwin":
+        cache = Path.home() / "Library" / "Caches"
+        parent = cache if cache.is_dir() else Path.home()
+    with tempfile.TemporaryDirectory(dir=parent, prefix="pwu-checks-") as sandbox:
         run(Path(sandbox).resolve())
